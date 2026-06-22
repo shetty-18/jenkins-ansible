@@ -1,0 +1,15 @@
+---
+- name: Deploy Maven Artifact
+  hosts: web
+
+  tasks:
+    - name: Create deployment directory
+      file:
+        path: /tmp/deploy
+        state: directory
+        mode: '0755'
+
+    - name: Copy artifact
+      copy:
+        src: target/jenkins-ansible-1.0-SNAPSHOT.jar
+        dest: /tmp/deploy/app.jar
